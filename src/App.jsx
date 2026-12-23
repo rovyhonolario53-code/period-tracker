@@ -1,9 +1,11 @@
+import { useCycleData } from './hooks/useCycleData';
 
-
-function App() {
+export default function App() {
+  const { data, startPeriod } = useCycleData();
   return (
-    <h1 className="text-2xl font-bold p-4">Period Tracker</h1>
-  )
+    <>
+      <button onClick={() => startPeriod('2026-12-23')}>Start period</button>
+      <pre>{JSON.stringify(data, null, 2)}</pre>
+    </>
+  );
 }
-
-export default App
