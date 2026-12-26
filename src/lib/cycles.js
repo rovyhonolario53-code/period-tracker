@@ -1,6 +1,7 @@
 import { addDays, diffInDays, todayString } from "./dates.js";
 
 const PREDICTED_DAYS = 5;
+const MIN_CYCLES = 2
 
 export function getCycleLengths(periods) {
   const sorted = [...periods].sort((a, b) => a.start.localeCompare(b.start));
@@ -13,7 +14,7 @@ export function getCycleLengths(periods) {
 
 export function getAverageCycleLength(periods) {
   const lengths = getCycleLengths(periods);
-  if (lengths.length === 0) return null;
+  if (lengths.length < MIN_CYCLES) return null;
   const total = lengths.reduce((sum, n) => sum + n, 0);
   return Math.round(total / lengths.length);
 }

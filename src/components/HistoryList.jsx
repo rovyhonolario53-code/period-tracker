@@ -1,15 +1,18 @@
+import { getAverageCycleLength } from "../lib/cycles";
 import { diffInDays, formatDate } from "../lib/dates";
+
 
 export default function HistoryList( {periods, onDelete}) {
     if (periods.length === 0) return null;
 
     const sorted = [...periods].sort((a,b) => a.start.localeCompare(b.start))
+    const average = getAverageCycleLength(periods)
 
 
     return (
     <div>
         <h2>History</h2>
-
+        <p>Average cycle: {average ? `${average} days` : "Not enough data yet"}</p>
         <ul>
             {sorted.map((p, i) => {
                 const next = sorted[i + 1];

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getMonthGrid, parseDate } from "../lib/dates";
+import { getMonthGrid, parseDate, todayString } from "../lib/dates";
 import { getPeriodStatus, getCyclePhase } from "../lib/cycles";
 
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
@@ -32,6 +32,8 @@ export default function Calendar({ periods, selected, onSelect }) {
     year: "numeric",
   });
 
+  const today = todayString();
+
   return (
     <div>
       <div className="flex items-center justify-between">
@@ -61,7 +63,7 @@ export default function Calendar({ periods, selected, onSelect }) {
             <button
               key={cell.date}
               onClick={ () => onSelect(cell.date)}
-              className={`rounded p-2 ${cell.inMonth ? "" : "text-gray-400"} ${style} ${cell.date === selected ? "ring-2 ring-black": ""}`}
+              className={`rounded p-2 ${cell.inMonth ? "" : "text-gray-400"} ${style} ${cell.date === selected ? "ring-2 ring-black": ""} ${cell.date === today ? "font-bold underline" : ""}`}
             >
               {parseDate(cell.date).getDate()}
             </button>
