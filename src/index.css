@@ -1,1 +1,27 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" );
 @import "tailwindcss";
+
+@theme {
+
+    --font-heading: "DM Serif Display", serif;
+    --font-body: "Inter", sans-serif;
+
+    --color-primary: #854568;
+    --color-secondary: #D2A0B5;
+    --color-background: #F9ECF1;
+    --color-ink: #493943;
+
+
+    --color-period: #854568;
+    --color-predicted: #E8D5E0;
+    --color-follicular: #E6DCEB;
+    --color-fertile: #DDE9E1;
+    --color-ovulation: #A5C5AC;
+    --color-luteal: #F0DFD0;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+}
