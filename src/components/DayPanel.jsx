@@ -7,7 +7,7 @@ export default function DayPanel({ day, log, onStart, onEnd, onSaveLog }) {
   const [mood, setMood] = useState(log?.mood ?? "");
 
   return (
-    <div className="rounded mt-4 border p-4">
+    <div className="card mt-4">
       <h2>{formatDate(day)}</h2>
       <button onClick={() => onStart(day)}>Period Started</button>
       <button onClick={() => onEnd(day)}>Period Ended</button>

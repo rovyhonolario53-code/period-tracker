@@ -25,3 +25,9 @@ body {
     color: var(--color-ink);
     font-family: var(--font-body);
 }
+
+@layer components {
+    .card {
+        @apply bg-white rounded-2xl p-4 shadow-sm;
+    }
+}

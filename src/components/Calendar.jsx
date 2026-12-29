@@ -6,8 +6,20 @@ const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 
 const STATUS_STYLES = {
   period: "bg-period text-white",
-  predicted: "bg-predicted",
+  predicted: "bg-predicted border-1 border-dashed border-primary",
 };
+
+const LEGEND = [
+  { label: "Period", style: "bg-period" },
+  {
+    label: "Predicted",
+    style: "bg-predicted border-1 border-dashed border-primary",
+  },
+  { label: "Follicular", style: "bg-follicular" },
+  { label: "Fertile", style: "bg-fertile" },
+  { label: "Ovulation", style: "bg-ovulation" },
+  { label: "Luteal", style: "bg-luteal" },
+];
 
 const PHASE_STYLES = {
   follicular: "bg-follicular",
@@ -36,11 +48,23 @@ export default function Calendar({ periods, selected, onSelect }) {
   const today = todayString();
 
   return (
-    <div>
-      <div className="flex items-center justify-between">
-        <button onClick={() => changeMonth(-1)}>‹</button>
-        <h2>{title}</h2>
-        <button onClick={() => changeMonth(1)}>›</button>
+    <div className="card">
+      <div className="flex items-center justify-between mb-3">
+        <button
+          aria-label="Previous month"
+          className="size-10 text-lg bg-secondary/30 rounded-full"
+          onClick={() => changeMonth(-1)}
+        >
+          ‹
+        </button>
+        <h2 className="font-heading text-xl text-primary">{title}</h2>
+        <button
+          aria-label="Next month"
+          className="size-10 text-lg bg-secondary/30 rounded-full"
+          onClick={() => changeMonth(1)}
+        >
+          ›
+        </button>
       </div>
 
       <div className="grid grid-cols-7 text-center">
@@ -49,7 +73,7 @@ export default function Calendar({ periods, selected, onSelect }) {
         ))}
       </div>
 
-      <div className="grid grid-cols-7 text-center">
+      <div className="grid gap-1 grid-cols-7 text-center">
         {grid.map((cell) => {
           const status = getPeriodStatus(periods, cell.date);
           const phase = getCyclePhase(periods, cell.date);
@@ -60,13 +84,29 @@ export default function Calendar({ periods, selected, onSelect }) {
             <button
               key={cell.date}
               onClick={() => onSelect(cell.date)}
-              className={`rounded p-2 ${cell.inMonth ? "" : "text-ink/40"} ${style} ${cell.date === selected ? "ring-2 ring-black" : ""} ${cell.date === today ? "font-bold underline" : ""}`}
+              className={`flex justify-center items-center aspect-square rounded-lg ${cell.inMonth ? "" : "text-ink/40"} ${style} ${cell.date === selected ? "ring-2 ring-ink" : ""} ${cell.date === today ? "relative after:absolute after:bottom-1 after:size-1 after:bg-current after:rounded-full" : ""}`}
             >
               {parseDate(cell.date).getDate()}
             </button>
           );
         })}
       </div>
+
+      <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+        {LEGEND.map((item) => (
+          <li key={item.label} className="flex items-center gap-1">
+            <span className={`size-3 rounded-full ${item.style}`} />
+            {item.label}
+          </li>
+        ))}
+        <li className="flex items-center gap-1">
+          <span className="size-1 rounded-full bg-ink" />
+          Today
+        </li>
+      </ul>
+      <p className="mt-3 text-xs text-ink/70">
+  Predictions and phases are estimates. Don't use them for birth control.
+</p>
     </div>
   );
 }

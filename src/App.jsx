@@ -11,12 +11,18 @@ export default function App() {
 
   return (
     <>
+    <main className="space-y-4 max-w-sm p-4 m-auto">
+      <header>
+        <h2 className=" text-primary font-heading text-2xl">Dalaw</h2>
+      </header>
+      <PredictionCard periods = {data.periods}/>
       <Calendar periods={data.periods} selected={selected} onSelect={setSelected} />
       {selected && (
         <DayPanel key = {selected} day = {selected} onStart={startPeriod} onEnd={endPeriod} log = {data.logs[selected]} onSaveLog={saveLog}/>
       )}
-      <PredictionCard periods = {data.periods}/>
+      
       <HistoryList periods={data.periods} onDelete={deletePeriod} />
+    </main>
     </>
   );
 }

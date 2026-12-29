@@ -15,7 +15,7 @@ export default function PredictionCard({ periods }) {
     else message = `you are ${Math.abs(daysUntil)} late`
 
     return (
-        <div className="rounded mt-4 border p-4">
+        <div className="mt-4 card">
             <h2>Next Period:</h2>
             <p>{formatDate(next)} {message}</p>
             <p>Average Cycle: {average ? `${average} days` : "Not enough data yet"}</p>

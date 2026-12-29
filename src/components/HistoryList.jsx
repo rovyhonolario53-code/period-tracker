@@ -10,7 +10,7 @@ export default function HistoryList( {periods, onDelete}) {
 
 
     return (
-    <div>
+    <div className="card">
         <h2>History</h2>
         <p>Average cycle: {average ? `${average} days` : "Not enough data yet"}</p>
         <ul>
