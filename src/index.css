@@ -20,6 +20,11 @@
     --color-luteal: #F0DFD0;
 }
 
+
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
     background-color: var(--color-background);
     color: var(--color-ink);
