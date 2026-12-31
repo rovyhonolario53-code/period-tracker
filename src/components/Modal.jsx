@@ -6,9 +6,11 @@ export default function Modal({ onClose, children }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-sm max-h-[85vh] overflow-y-auto p-4"
+        className="w-full max-w-sm max-h-[85vh] overflow-y-auto p-4 relative"
       >
-        <button onClick={() => onClose()} className="card mb-2 w-full">Close</button>
+        <button onClick={() => onClose()} className="absolute right-2 top-2 z-10 size-15 rounded-full text-ink">
+          ✕
+        </button>
         {children}
       </div>
     </div>

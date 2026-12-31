@@ -11,6 +11,7 @@ export default function App() {
   const { data, startPeriod, endPeriod, saveLog, deletePeriod} = useCycleData();
   const [selected, setSelected] = useState(null);
   const [page, setPage] = useState('home');
+  const openPeriod = data.periods.find((p) => p.end === null);
 
   return (
     <>
@@ -22,12 +23,12 @@ export default function App() {
       <PredictionCard periods = {data.periods}/>
       <Calendar periods={data.periods} selected={selected} onSelect={setSelected} />
       {selected && (
-        <Modal onClose={() => setSelected(null)}><DayPanel key = {selected} day = {selected} onStart={startPeriod} onEnd={endPeriod} log = {data.logs[selected]} onSaveLog={saveLog}/></Modal>
+        <Modal onClose={() => setSelected(null)}><DayPanel key = {selected} openStart = {openPeriod?.start} day = {selected} onStart={startPeriod} onEnd={endPeriod} log = {data.logs[selected]} onSaveLog={saveLog}/></Modal>
       )}</>}
       {page === 'history' && 
       <HistoryList periods={data.periods} onDelete={deletePeriod} />}
       {page === 'settings' && 
-      <div className="bg-white rounded-full">
+      <div className="card">
         Coming soon...
       </div>}
       <TabBar page={page} onChange={setPage}/>

@@ -5,7 +5,7 @@ export default function PredictionCard({ periods }) {
   const next = predictNextPeriod(periods);
   const average = getAverageCycleLength(periods);
 
-  if (next === null) return <p>Log in your first period to see predictions</p>;
+  if (next === null) return <p>Log your first period to see predictions</p>;
 
     const daysUntil = diffInDays(todayString(), next );
 
