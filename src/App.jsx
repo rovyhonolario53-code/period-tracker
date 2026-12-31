@@ -5,6 +5,7 @@ import DayPanel from "./components/DayPanel";
 import PredictionCard from "./components/PredictionCard";
 import HistoryList from "./components/HistoryList";
 import TabBar from "./components/TabBar";
+import Modal from "./components/Modal";
 
 export default function App() {
   const { data, startPeriod, endPeriod, saveLog, deletePeriod} = useCycleData();
@@ -21,7 +22,7 @@ export default function App() {
       <PredictionCard periods = {data.periods}/>
       <Calendar periods={data.periods} selected={selected} onSelect={setSelected} />
       {selected && (
-        <DayPanel key = {selected} day = {selected} onStart={startPeriod} onEnd={endPeriod} log = {data.logs[selected]} onSaveLog={saveLog}/>
+        <Modal onClose={() => setSelected(null)}><DayPanel key = {selected} day = {selected} onStart={startPeriod} onEnd={endPeriod} log = {data.logs[selected]} onSaveLog={saveLog}/></Modal>
       )}</>}
       {page === 'history' && 
       <HistoryList periods={data.periods} onDelete={deletePeriod} />}
