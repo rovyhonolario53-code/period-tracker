@@ -13,6 +13,8 @@ const SYMPTOMS = [
   "fatigue",
   "nausea",
 ];
+const FLOW = ["light", "medium", "heavy"];
+const PAIN = ["none", "mild", "moderate", "severe"];
 
 export default function DayPanel({
   day,
@@ -26,7 +28,10 @@ export default function DayPanel({
 }) {
   const [mood, setMood] = useState(log?.mood ?? "");
   const [symptoms, setSymptoms] = useState(log?.symptoms ?? []);
-  const [saved, setSaved] = useState(false)
+  const [saved, setSaved] = useState(false);
+  const [flow, setFlow] = useState(log?.flow ?? "");
+  const [pain, setPain] = useState(log?.pain ?? "");
+  const [notes, setNotes] = useState(log?.notes ?? "")
 
   function toggleSymptoms(name) {
     setSymptoms((current) =>
@@ -37,10 +42,9 @@ export default function DayPanel({
   }
 
   function handleSave() {
-    onSaveLog(day, {mood, symptoms})
+    onSaveLog(day, { mood, symptoms, flow, pain, notes });
     setSaved(true);
-    setTimeout(() => setSaved(false), 1500)
-
+    setTimeout(() => setSaved(false), 1500);
   }
 
   const canEnd = openStart && day >= openStart;
@@ -115,15 +119,76 @@ export default function DayPanel({
             </div>
           </div>
 
+          {period && (<>
+          <h3>Flow Level</h3>
+          <div>
+            <div className="flex flex-wrap gap-2">
+              {FLOW.map((f) => (
+                <button
+                  key={f}
+                  onClick={() => setFlow(f)}
+                  className={`rounded-full border px-4 py-2 text-sm capitalize ${
+                    f === flow
+                      ? "bg-primary border-primary text-white"
+                      : "bg-white border-secondary text-ink"
+                  }`}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
+          </div></>)}
+
+          {period && (<>
+          <h3>Pain Level</h3>
+          <div>
+            <div className="flex flex-wrap gap-2">
+              {PAIN.map((p) => (
+                <button
+                  key={p}
+                  onClick={() => setPain(p)}
+                  className={`rounded-full border px-4 py-2 text-sm capitalize ${
+                  p === pain
+                      ? "bg-primary border-primary text-white"
+                      : "bg-white border-secondary text-ink"
+                  }`}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+          </div></>)}
+
+          <h3>Additional Notes</h3>
+          <div>
+            <div>
+              <textarea 
+              value={notes}
+              name="notes" 
+              id="note"
+              onChange={(e) => setNotes(e.target.value)}
+              className="rezize-none w-full border border-secondary p-3 text-base"
+              placeholder=""
+              ></textarea>
+            </div>
+          </div>
+
+
+
           <button
             className="w-full bg-primary rounded-full py-3 my-3 text-white font-medium"
             onClick={handleSave}
           >
             {saved ? "Saved ✓" : "Save Log"}
           </button>
-          {period && (<button className="w-full py-2 text-sm font-medium text-red-700" onClick={handleDelete}>
-            Delete this period
-          </button>)}
+          {period && (
+            <button
+              className="w-full py-2 text-sm font-medium text-red-700"
+              onClick={handleDelete}
+            >
+              Delete this period
+            </button>
+          )}
         </>
       )}
     </div>
